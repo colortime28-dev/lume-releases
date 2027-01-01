@@ -25,7 +25,7 @@ function arg(name, def) {
 
 const repo = arg('repo', 'colortime28-dev/lume-releases');
 const branchArg = arg('branch', '');
-const message = arg('message', 'Исходники Lume 1.8.7: VPN (sing-box + Xray), подписки, оформление');
+const message = arg('message', 'Lume 1.8.7: новый ключ подписей обновлений, make-feed.js, update-keygen.js');
 const baseDir = path.resolve(__dirname);
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
 if (!token) {
@@ -42,10 +42,13 @@ const INCLUDE = [
   'pack-asar.js',
   'verify-asar.js',
   'extract-asar.ps1',
+  'make-feed.js',
+  'update-keygen.js',
   'update-config.json',
   'SOURCE.md',
   'publish-github.js',
 ];
+// update-keys/ (закрытый ключ подписи обновлений) в репозиторий не входит никогда.
 const SKIP_NAMES = new Set(['.git', 'node_modules', 'app.asar', 'Thumbs.db', '.DS_Store']);
 
 function collect(rel, out) {

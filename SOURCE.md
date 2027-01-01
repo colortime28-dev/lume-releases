@@ -24,7 +24,9 @@
 | `pack-asar.js` | сборка `app.asar` из `app/` (Node.js, без зависимостей) |
 | `verify-asar.js` | проверка целостности собранного `app.asar` |
 | `extract-asar.ps1` | распаковка `app.asar` (PowerShell) |
-| `update-config.json` | канал обновлений Lume |
+| `update-config.json` | канал обновлений Lume: `feedUrl` и публичный ключ Ed25519 (`publicKey`) |
+| `make-feed.js` | сборка и подпись `update-feed.json` для релиза (ключ — `update-keys\lume-update-private.pem`, в репозиторий не входит) |
+| `update-keygen.js` | генерация новой пары ключей Ed25519 и запись `publicKey` в `update-config.json` |
 | `publish-github.js` | публикация исходников в GitHub через API (токен берётся из переменной окружения) |
 
 ## Сборка
@@ -44,6 +46,17 @@ node verify-asar.js app.asar
 3. Запустить `%LOCALAPPDATA%\Programs\Lume\Lume.exe`.
 
 Готовый установщик и обновления лежат в [релизах](https://github.com/colortime28-dev/lume-releases/releases).
+
+## Обновления «по воздуху»
+
+1. Собрать установщик `Lume-Setup-<версия>.exe` (версия в `app/package.json` должна быть больше предыдущей).
+2. Сделать `update-feed.json`:
+   ```powershell
+   node make-feed.js --installer release\Lume-Setup-1.8.7.exe --version 1.8.7 --url https://github.com/colortime28-dev/lume-releases/releases/download/v1.8.7/Lume-Setup-1.8.7.exe --notes-file notes.txt
+   ```
+3. Создать релиз `v<версия>` в GitHub и приложить к нему установщик и `update-feed.json`. Lume сам проверяет `releases/latest/download/update-feed.json`, SHA-256 и подпись Ed25519.
+
+Закрытый ключ подписи (`update-keys\lume-update-private.pem`) — секрет: хранить отдельно от репозитория и иметь резервную копию. При его потере старые установки перестанут принимать новые фиды — понадобится новая пара ключей и ручная установка перехода.
 
 ## Публикация на GitHub
 
