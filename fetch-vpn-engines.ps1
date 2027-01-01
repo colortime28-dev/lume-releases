@@ -34,5 +34,6 @@ try {
   Write-Host ('xray.exe:     ' + (Get-Item (Join-Path $vpn 'xray.exe')).Length + ' bytes')
   Write-Host ('Done: ' + $vpn)
 } finally {
-  Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue
+  # Cleanup is best-effort: on some systems %TEMP% uses an 8.3 short path and Remove-Item may fail.
+  try { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction Stop } catch { }
 }
