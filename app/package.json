@@ -1,0 +1,10 @@
+{
+  "name": "lume-browser",
+  "productName": "Lume",
+  "version": "1.8.7",
+  "description": "Lume — маленький красивый браузер, который можно настроить целиком под себя.",
+  "main": "src/main/main.js",
+  "private": true,
+  "author": "Lume",
+  "license": "MIT"
+}

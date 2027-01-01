@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https: http: file:; connect-src 'self'; object-src 'none'; base-uri 'none';">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lume</title>
+  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/start.css">
+  <link rel="stylesheet" href="styles/studio.css">
+  <link rel="stylesheet" href="styles/music.css">
+  <link rel="stylesheet" href="styles/extensions.css">
+  <link rel="stylesheet" href="styles/private.css">
+  <link rel="stylesheet" href="styles/history.css">
+  <link rel="stylesheet" href="styles/vault.css">
+  <link rel="stylesheet" href="styles/pages.css">
+  <link rel="stylesheet" href="styles/reader.css">
+</head>
+<body data-tab-position="top" data-tab-style="pill" data-density="comfortable" data-theme-mode="dark"
+      data-omnibox-style="pill" data-close-mode="hover" data-tabs-collapsed="false" data-orb-anim="true">
+  <div id="backdrop" aria-hidden="true">
+    <div class="backdrop-base"></div>
+    <div class="backdrop-image"></div>
+    <div class="backdrop-dim"></div>
+    <div class="ambient">
+      <span class="orb orb-a"></span>
+      <span class="orb orb-b"></span>
+      <span class="orb orb-c"></span>
+      <span class="orb orb-d"></span>
+    </div>
+    <div class="backdrop-noise"></div>
+    <div class="backdrop-vignette"></div>
+    <div id="theme-decor" class="theme-decor" aria-hidden="true"></div>
+  </div>
+
+  <div id="app">
+    <header id="titlebar">
+      <div class="titlebar-brand">
+        <span class="brand-logo" data-logo="22"></span>
+        <span class="brand-word">lume</span>
+        <span class="brand-divider"></span>
+        <span class="brand-note" id="titlebar-note">твой интернет — твои правила</span>
+        <span class="private-badge" id="private-badge" hidden></span>
+      </div>
+      <div class="titlebar-drag"></div>
+      <div class="window-controls">
+        <button class="win-btn" id="win-min" data-icon="minimize" aria-label="Свернуть" title="Свернуть"></button>
+        <button class="win-btn" id="win-max" aria-label="Развернуть" title="Развернуть"></button>
+        <button class="win-btn win-close" id="win-close" data-icon="x" aria-label="Закрыть" title="Закрыть"></button>
+      </div>
+    </header>
+
+    <div id="shell">
+      <aside id="tab-sidebar" aria-label="Вкладки">
+        <div class="sidebar-top">
+          <button id="sidebar-newtab" class="sidebar-newtab" title="Новая вкладка (Ctrl+T)">
+            <span data-icon="plus"></span><span class="sidebar-label">Новая вкладка</span>
+          </button>
+          <button id="sidebar-collapse" class="icon-btn sidebar-collapse" title="Свернуть панель вкладок"></button>
+        </div>
+        <div class="sidebar-caption">
+          <span class="sidebar-label">Вкладки</span>
+          <span class="sidebar-count sidebar-label" id="sidebar-count">1</span>
+        </div>
+        <div id="sidebar-tabs" class="tabs-list"></div>
+        <div class="sidebar-spacer"></div>
+        <div id="sidebar-music" class="sidebar-music" hidden></div>
+        <div class="sidebar-foot">
+          <button class="sidebar-foot-btn" id="sidebar-studio" title="Студия настроек (Ctrl+,)">
+            <span data-icon="sliders"></span><span class="sidebar-label">Студия</span><span class="sidebar-kbd sidebar-label">Ctrl ,</span>
+          </button>
+          <button class="sidebar-foot-btn" id="sidebar-history" title="История посещений (Ctrl+H)">
+            <span data-icon="history"></span><span class="sidebar-label">История</span><span class="sidebar-kbd sidebar-label">Ctrl H</span>
+          </button>
+          <button class="sidebar-foot-btn" id="sidebar-bookmarks" title="Закладки">
+            <span data-icon="bookmark"></span><span class="sidebar-label">Закладки</span>
+          </button>
+          <button class="sidebar-foot-btn" id="sidebar-reading" title="Список для чтения">
+            <span data-icon="bookmark-plus"></span><span class="sidebar-label">Чтение</span>
+          </button>
+          <button class="sidebar-foot-btn" id="sidebar-downloads" title="Загрузки">
+            <span data-icon="download"></span><span class="sidebar-label">Загрузки</span><span class="sidebar-dl-dot" id="sidebar-dl-dot" hidden></span>
+          </button>
+        </div>
+      </aside>
+
+      <div id="main-column">
+        <div id="browser-chrome">
+          <div id="top-tabrow">
+            <div id="top-tabs-shell">
+              <button type="button" id="top-tabs-left" class="tabs-scroll-btn" title="Прокрутить вкладки влево" aria-label="Прокрутить вкладки влево" aria-controls="top-tabs" hidden><span data-icon="chevron-left"></span></button>
+              <div id="top-tabs" class="tabs-list"></div>
+              <button type="button" id="top-tabs-right" class="tabs-scroll-btn" title="Прокрутить вкладки вправо" aria-label="Прокрутить вкладки вправо" aria-controls="top-tabs" hidden><span data-icon="chevron-right"></span></button>
+            </div>
+            <button id="top-newtab" class="newtab-btn" title="Новая вкладка (Ctrl+T)" aria-label="Новая вкладка">
+              <span data-icon="plus"></span>
+            </button>
+            <div class="tabrow-spacer"></div>
+            <div class="tabrow-hint">
+              <span class="hint-dot"></span><span id="tabrow-hint-text">Приватно и локально</span>
+            </div>
+          </div>
+
+          <div id="toolbar">
+            <div class="nav-group">
+              <button class="tool-btn" id="nav-back" title="Назад (Alt+←)" aria-label="Назад"><span data-icon="arrow-left"></span></button>
+              <button class="tool-btn" id="nav-forward" title="Вперёд (Alt+→)" aria-label="Вперёд"><span data-icon="arrow-right"></span></button>
+              <button class="tool-btn" id="nav-reload" title="Обновить (Ctrl+R)" aria-label="Обновить"><span id="reload-icon" data-icon="rotate-cw"></span></button>
+              <button class="tool-btn" id="nav-home" title="Домой" aria-label="Домой"><span data-icon="home"></span></button>
+            </div>
+            <div id="omnibox-wrap">
+              <div id="omnibox">
+                <span id="site-icon" class="site-icon"></span>
+                <input id="omnibox-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off"
+                       placeholder="Введите адрес или поисковый запрос" aria-label="Адресная строка">
+                <button id="zoom-badge" class="zoom-badge" title="Сбросить масштаб (Ctrl+0)" hidden>100%</button>
+                <button id="bookmark-btn" class="omnibox-btn" title="Добавить в закладки (Ctrl+D)" aria-label="Закладка">
+                  <span data-icon="star"></span>
+                </button>
+              </div>
+              <div id="omnibox-panel" class="glass-panel" hidden></div>
+            </div>
+            <div class="tool-actions">
+              <button class="tool-btn" id="btn-split" title="Разделить экран (Ctrl+Shift+S)" aria-label="Разделить экран" aria-pressed="false" hidden>
+                <span data-icon="split"></span>
+              </button>
+              <button class="tool-btn" id="btn-reader" title="Режим чтения (F9)" aria-label="Режим чтения" aria-pressed="false" hidden>
+                <span data-icon="book"></span>
+              </button>
+              <button class="tool-btn" id="btn-translate" title="Перевести страницу" aria-label="Перевести страницу" aria-pressed="false" hidden>
+                <span data-icon="languages"></span>
+              </button>
+              <button class="tool-btn" id="btn-pip" title="Картинка в картинке" aria-label="Картинка в картинке" aria-pressed="false" hidden>
+                <span data-icon="pip"></span>
+              </button>
+              <button class="tool-btn" id="btn-adblock" title="Блокировка рекламы" aria-label="Блокировка рекламы" aria-pressed="false">
+                <span data-icon="shield"></span>
+              </button>
+              <button class="tool-btn" id="btn-vpn" title="VPN" aria-label="VPN" aria-pressed="false">
+                <span data-icon="globe"></span>
+              </button>
+              <button class="tool-btn" id="btn-extensions" title="Дополнения" aria-label="Дополнения" aria-pressed="false">
+                <span data-icon="puzzle"></span>
+              </button>
+              <button class="tool-btn" id="btn-vault" title="Пароли" aria-label="Пароли" aria-pressed="false">
+                <span data-icon="key"></span>
+              </button>
+              <button class="tool-btn" id="btn-private" title="Приватное окно (Ctrl+Shift+N)" aria-label="Приватное окно">
+                <span data-icon="incognito"></span>
+              </button>
+              <button class="tool-btn" id="btn-history" title="История (Ctrl+H)" aria-label="История">
+                <span data-icon="history"></span>
+              </button>
+              <button class="tool-btn" id="btn-bookmarks" title="Закладки" aria-label="Закладки">
+                <span data-icon="bookmark"></span>
+              </button>
+              <button class="tool-btn" id="btn-reading" title="Список для чтения" aria-label="Список для чтения">
+                <span data-icon="bookmark-plus"></span>
+              </button>
+              <button class="tool-btn" id="btn-music" title="Музыка" aria-label="Музыка">
+                <span data-icon="music"></span>
+              </button>
+              <button class="tool-btn" id="btn-downloads" title="Загрузки" aria-label="Загрузки">
+                <span data-icon="download"></span><span class="dl-dot" id="dl-dot" hidden></span>
+              </button>
+              <button class="studio-btn" id="btn-studio" title="Студия настроек (Ctrl+,)">
+                <span data-icon="sliders"></span><span class="studio-btn-label">Студия</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="bookmarks-bar" hidden></div>
+        </div>
+
+        <div id="content-area">
+          <main id="start-page" aria-label="Новая вкладка"></main>
+          <div id="views"></div>
+          <div id="split-pane" hidden>
+            <div class="split-bar">
+              <button type="button" class="split-btn" id="split-back" title="Назад" aria-label="Назад"><span data-icon="chevron-left" data-size="16"></span></button>
+              <button type="button" class="split-btn" id="split-forward" title="Вперёд" aria-label="Вперёд"><span data-icon="chevron-right" data-size="16"></span></button>
+              <button type="button" class="split-btn" id="split-reload" title="Обновить" aria-label="Обновить"><span data-icon="rotate-cw" data-size="16"></span></button>
+              <input id="split-input" class="split-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="Адрес второй страницы" aria-label="Адрес второй страницы">
+              <button type="button" class="split-btn split-close" id="split-close" title="Закрыть разделение экрана (Ctrl+Shift+S)" aria-label="Закрыть разделение"><span data-icon="x" data-size="16"></span></button>
+            </div>
+            <div id="split-view"></div>
+            <div id="split-empty" class="split-empty">
+              <div class="split-empty-art" data-icon="split" data-size="28"></div>
+              <div class="split-empty-title">Вторая страница рядом</div>
+              <div class="split-empty-text">Введите адрес в строке выше и нажмите Enter — страница откроется в правой половине окна.</div>
+            </div>
+          </div>
+          <div id="translate-bar" class="translate-bar glass-panel" role="status" aria-live="polite" hidden></div>
+          <div id="translate-popup" class="translate-popup glass-panel" hidden></div>
+          <section id="error-page" hidden></section>
+
+          <div id="find-bar" class="glass-panel" hidden>
+            <span class="find-icon" data-icon="search"></span>
+            <input id="find-input" type="text" placeholder="Найти на странице" spellcheck="false" autocomplete="off">
+            <span id="find-count" class="find-count">0 / 0</span>
+            <button class="find-btn" id="find-prev" title="Предыдущее (Shift+Enter)" aria-label="Предыдущее"><span data-icon="chevron-up"></span></button>
+            <button class="find-btn" id="find-next" title="Следующее (Enter)" aria-label="Следующее"><span data-icon="chevron-down"></span></button>
+            <button class="find-btn" id="find-close" title="Закрыть (Esc)" aria-label="Закрыть"><span data-icon="x"></span></button>
+          </div>
+
+          <section id="bookmarks-page" class="lume-page" hidden aria-label="Закладки"></section>
+          <section id="downloads-page" class="lume-page" hidden aria-label="Загрузки"></section>
+          <section id="reader-page" class="lume-page reader-page" hidden aria-label="Режим чтения"></section>
+
+          <aside id="downloads-panel" class="glass-panel" hidden></aside>
+          <aside id="history-panel" class="glass-panel" hidden aria-label="История посещений"></aside>
+          <aside id="reading-panel" class="glass-panel" hidden aria-label="Список для чтения"></aside>
+          <aside id="vault-panel" class="glass-panel" hidden aria-label="Хранилище паролей"></aside>
+          <aside id="music-panel" class="glass-panel" aria-label="Музыка" aria-hidden="true"></aside>
+          <aside id="studio" class="glass-panel" aria-label="Студия настроек"></aside>
+        </div>
+      </div>
+    </div>
+
+    <div id="toasts" aria-live="polite"></div>
+    <div id="credential-prompt" class="glass-panel" hidden role="dialog" aria-live="polite" aria-label="Сохранить пароль?"></div>
+    <div id="command-palette" class="palette-overlay" hidden>
+      <div class="palette" role="dialog" aria-modal="true" aria-label="Командная палитра">
+        <div class="palette-search">
+          <span class="palette-search-icon" data-icon="search" data-size="17"></span>
+          <input id="palette-input" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-label="Поиск команд и вкладок">
+        </div>
+        <div id="palette-results" class="palette-results" role="listbox" aria-label="Результаты"></div>
+        <div id="palette-foot" class="palette-foot"></div>
+      </div>
+    </div>
+    <div id="modal-root"></div>
+  </div>
+
+  <input type="file" id="bg-file-input" accept="image/*" hidden>
+
+  <script src="js/icons.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/vault.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
